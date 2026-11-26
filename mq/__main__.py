@@ -63,15 +63,15 @@ def build(out: Path = ROOT / "output", tableau: Path = ROOT / "tableau") -> dict
     xl = out / "market_quality_report.xlsx"
     daily_venue = tv.groupby(["date", "venue_id"], as_index=False)[["trades", "shares", "value"]].sum()
     with pd.ExcelWriter(xl, engine="openpyxl") as w:
-        res["share_shift"].to_excel(w, "Venue Share Shift", index=False)
-        res["share_daily"].to_excel(w, "Daily Venue Share", index=False)
-        res["quoted"].to_excel(w, "Quoted Spread and Depth", index=False)
-        res["effective"].to_excel(w, "Effective Spread", index=False)
-        res["lit_dark"].to_excel(w, "Lit vs Dark", index=False)
-        res["routing"].to_excel(w, "Routing by Venue", index=False)
-        res["clients"].to_excel(w, "Client Scorecard", index=False)
-        daily_venue.to_excel(w, "Data", index=False)
-        pd.DataFrame({"venue_id": data.VENUES["venue_id"]}).to_excel(w, "Lookup", index=False)
+        res["share_shift"].to_excel(w, sheet_name="Venue Share Shift", index=False)
+        res["share_daily"].to_excel(w, sheet_name="Daily Venue Share", index=False)
+        res["quoted"].to_excel(w, sheet_name="Quoted Spread and Depth", index=False)
+        res["effective"].to_excel(w, sheet_name="Effective Spread", index=False)
+        res["lit_dark"].to_excel(w, sheet_name="Lit vs Dark", index=False)
+        res["routing"].to_excel(w, sheet_name="Routing by Venue", index=False)
+        res["clients"].to_excel(w, sheet_name="Client Scorecard", index=False)
+        daily_venue.to_excel(w, sheet_name="Data", index=False)
+        pd.DataFrame({"venue_id": data.VENUES["venue_id"]}).to_excel(w, sheet_name="Lookup", index=False)
     wb = load_workbook(xl)
     for ws in wb.worksheets:
         for c in ws[1]:
